@@ -1,29 +1,53 @@
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-
+import logo from '../assets/logo.png';
 interface HeaderProps {
   onBookDemo: () => void;
 }
 
 const Header = ({ onBookDemo }: HeaderProps) => {
+  const [showVideo, setShowVideo] = useState(false);
   return (
     <header className="w-full px-6 py-8">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center">
-            <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-          </div>
-          <span className="text-2xl font-heading font-bold text-foreground">ScanKart</span>
+          <img src={logo} alt="CIRA Logo" className="w-10 h-10" />
+          <span
+            className="text-2xl font-bold"
+            style={{
+              fontFamily: "'Exo', sans-serif",
+              background: "linear-gradient(90deg, #F8B6B6 0%, #F8D6B6 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              display: "inline-block"
+            }}
+          >
+            CIRA
+          </span>
         </div>
-        <Button 
-          onClick={onBookDemo}
-          variant="outline" 
+        <Button
+          onClick={() => {
+            onBookDemo();
+            setShowVideo(true);
+          }}
+          variant="outline"
           className="border-primary text-primary hover:bg-primary hover:text-white transition-smooth"
         >
           Book Demo
         </Button>
       </div>
+      {showVideo && (
+        <div className="flex justify-center mt-8">
+          {/* Replace 'YOUR_FILE_ID' with your actual Google Drive file ID */}
+          <iframe
+            src="https://drive.google.com/file/d/1JhDvRqlHyVJOxj3gsgOXY6p8w-Om4iF4/preview"
+            width="600"
+            height="340"
+            allow="autoplay"
+            title="Demo Video"
+          />
+        </div>
+      )}
     </header>
   );
 };

@@ -9,11 +9,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "text-primary-foreground",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border-2 border-transparent bg-background text-transparent bg-clip-text",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
@@ -42,10 +42,26 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
+    // Inline style for gradient background (default) and gradient text (outline)
+    let style = {};
+    if (variant === "default") {
+      style = {
+        background: "linear-gradient(90deg, #F8B6B6 0%, #F8D6B6 100%)",
+        border: "none"
+      };
+    } else if (variant === "outline") {
+      style = {
+        background: "linear-gradient(90deg, #F8B6B6 0%, #F8D6B6 100%)",
+        WebkitBackgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        border: "2px solid #F8B6B6"
+      };
+    }
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
+        style={style}
         {...props}
       />
     )
