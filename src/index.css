@@ -141,7 +141,7 @@
   }
   
   .gradient-button {
-    background: var(--gradient-button);
+    background: linear-gradient(90deg, #F8B6B6 0%, #F8D6B6 100%);
   }
   
   .shadow-soft {

@@ -6,7 +6,7 @@ interface CTASectionProps {
 
 const CTASection = ({ onBookDemo }: CTASectionProps) => {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 mb-10">
       <Button 
         onClick={onBookDemo}
         size="lg"

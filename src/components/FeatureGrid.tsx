@@ -35,7 +35,7 @@ const FeatureGrid = () => {
         <div className="grid md:grid-cols-3 gap-8">
           {features.map((feature, index) => (
             <div key={index} className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl shadow-soft">
-              <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 gradient-button rounded-2xl flex items-center justify-center mx-auto mb-4">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-heading font-semibold mb-3">{feature.title}</h3>

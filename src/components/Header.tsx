@@ -36,18 +36,6 @@ const Header = ({ onBookDemo }: HeaderProps) => {
           Book Demo
         </Button>
       </div>
-      {showVideo && (
-        <div className="flex justify-center mt-8">
-          {/* Replace 'YOUR_FILE_ID' with your actual Google Drive file ID */}
-          <iframe
-            src="https://drive.google.com/file/d/1JhDvRqlHyVJOxj3gsgOXY6p8w-Om4iF4/preview"
-            width="600"
-            height="340"
-            allow="autoplay"
-            title="Demo Video"
-          />
-        </div>
-      )}
     </header>
   );
 };
